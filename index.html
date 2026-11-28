@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaam Setu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h1>Kaam Setu</h1>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#providers">Providers</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#my-bookings">My Bookings</a>
+        <a href="#" onclick="openAuth(event)">Login</a>
+        <a href="provider-dashboard.html">Provider Dashboard</a>
+        <a href="user-dashboard.html">User Dashboard</a>  
+  </div>
+</nav>
+
+<!-- Login / Signup Modal -->
+<div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+
+        <button class="close-btn" onclick="closeAuth()">×</button>
+
+        <h2 id="authTitle">Welcome Back!</h2>
+        <p id="authSubtitle">Login to your Kaam Setu account</p>
+
+<form id="authForm">
+    <input type="text" id="authName" placeholder="Your Name" hidden>
+
+    <label for="userRole">Choose Account Type</label>
+    <select id="userRole" name="role" required>
+        <option value="user">👤 Customer</option>
+        <option value="provider">🛠️ Service Provider</option>
+    </select>
+
+    <input type="email" id="authEmail"
+           placeholder="Email Address" required>
+
+    <input type="password" id="authPassword"
+           placeholder="Password" required>
+
+    <button type="submit" id="authSubmit">Login</button>
+</form>
+
+        <p class="auth-switch" id="authSwitch">
+            Don't have an account?
+            <a href="#" onclick="switchAuth(event)">Sign Up</a>
+        </p>
+
+        <p id="authMessage" aria-live="polite"></p>
+
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Find the Right Professional for Your Needs</h1>
+        <p>Trusted local services at your fingertips.</p>
+
+        <div class="search-box">
+            <input type="text" id="serviceInput" placeholder="What service do you need?">
+
+            <input type="text" id="locationInput" placeholder="Enter your location">
+
+            <button type="button" onclick="findServices()">Find Services</button>
+        </div>
+
+        <p id="searchMessage" aria-live="polite"></p>
+    </div>
+
+    <div class="hero-image">
+        <h2>🏠</h2>
+        <h3>Your Trusted Local Services</h3>
+        <p>Electricians | Plumbers | Tutors</p>
+    </div>
+
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+
+    <div class="section-heading">
+        <h2>Our Services</h2>
+        <p>Find the right professional for your work.</p>
+    </div>
+
+    <div class="services-container">
+
+        <div class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>Electrician</h3>
+            <p>Electrical repair and installation.</p>
+            <button class="details-btn" onclick="viewDetails('Electrician')">View Details</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>Plumber</h3>
+            <p>Plumbing repair and maintenance.</p>
+            <button class="details-btn" onclick="viewDetails('Plumber')">View Details</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💻</div>
+            <h3>Computer Repair</h3>
+            <p>Computer and laptop repair services.</p>
+            <button class="details-btn" onclick="viewDetails('Computer Repair')">View Details</button>
+        </div>
+               
+        <div class="service-card">
+            <div class="service-icon">📚</div>
+            <h3>Home Tutor</h3>
+            <p>Find tutors for your studies.</p>
+            <button class="details-btn" onclick="viewDetails('Home Tutor')">View Details</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+
+    <div class="about-content">
+        <span class="about-tag">ABOUT KAAM SETU</span>
+
+        <h2>Connecting People with the Right Professionals</h2>
+
+        <p>
+            Kaam Setu helps you find local professionals for everyday needs.
+            From electricians and plumbers to computer repair experts and
+            home tutors, we make finding services simple and convenient.
+        </p>
+
+        <a href="#services" class="about-btn">Explore Services →</a>
+    </div>
+
+    <div class="about-box">
+        <div class="about-icon">🤝</div>
+        <h3>Your Work, Our Connection</h3>
+        <p>Making local services easier for everyone.</p>
+    </div>
+
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+
+    <div class="contact-heading">
+        <span>GET IN TOUCH</span>
+        <h2>Let's Connect</h2>
+        <p>Have a question? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-form">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea placeholder="Write your message..."></textarea>
+        <button type="button">Send Message</button>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+
+    <div class="footer-content">
+        <div>
+            <h2>Kaam<span>Setu</span></h2>
+            <p>Your trusted local service partner.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Kaam Setu. All rights reserved.</p>
+    </div>
+
+</footer>
+
+<!-- Service Details Popup -->
+<div class="service-overlay" id="serviceOverlay">
+    <div class="service-modal">
+
+        <button class="service-close" onclick="closeDetails()">×</button>
+
+        <div class="service-modal-icon" id="detailIcon">⚡</div>
+
+        <h2 id="detailTitle">Electrician</h2>
+
+        <p id="detailDescription">Electrical repair and installation.</p>
+
+        <div class="service-info">
+            <p>
+                <strong>Estimated Price:</strong>
+                <span id="detailPrice">₹200 onwards</span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span id="detailLocation">Your local area</span>
+            </p>
+        </div>
+
+        <button class="book-btn" onclick="bookService()">Book Service</button>
+
+        <p id="bookingMessage" aria-live="polite"></p>
+
+    </div>
+</div>
+<!-- Booking Form Popup -->
+
+<div class="booking-overlay" id="bookingOverlay">
+    <div class="booking-box">
+
+    <button class="booking-close" onclick="closeBooking()">×</button>
+
+    <h2>Book Your Service</h2>
+    <p>Enter your details to request a service.</p>
+
+    <form id="bookingForm">
+
+        <label for="customerName">Full Name</label>
+        <input type="text" id="customerName" placeholder="Enter your name" required>
+
+        <label for="customerPhone">Mobile Number</label>
+        <input
+            type="tel"
+            id="customerPhone"
+            placeholder="10-digit mobile number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+        >
+
+        <label for="customerAddress">Full Address</label>
+        <textarea id="customerAddress" placeholder="Enter your address" required></textarea>
+
+        <label for="bookingDate">Service Date</label>
+        <input type="date" id="bookingDate" required>
+
+        <input type="hidden" id="bookingService">
+
+        <button type="submit" class="confirm-booking-btn">
+            Confirm Booking
+        </button>
+
+    </form>
+
+    <p id="bookingResult" aria-live="polite"></p>
+
+</div>
+
+</div>
+<!-- RATINGS AND REVIEWS -->
+
+<section id="reviews" class="reviews-section">
+    <h2>Ratings & Reviews</h2>
+    <p class="reviews-subtitle">Share your experience with WorkNest.</p>
+
+<div class="review-form">
+    <form id="reviewForm">
+        <label for="reviewName">Your Name</label>
+        <input
+            type="text"
+            id="reviewName"
+            placeholder="Enter your name"
+            required
+            maxlength="50"
+        >
+
+        <label for="reviewService">Select Service</label>
+        <select id="reviewService" required>
+            <option value="">Choose a service</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Computer Repair">Computer Repair</option>
+            <option value="Home Tutor">Home Tutor</option>
+        </select>
+
+        <label>Your Rating</label>
+        <div class="star-rating" id="starRating" aria-label="Choose a rating">
+            <button type="button" class="star" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" class="star" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" class="star" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" class="star" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" class="star" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+
+        <textarea
+            id="reviewText"
+            placeholder="Write your review..."
+            rows="4"
+            maxlength="500"
+            required
+        ></textarea>
+
+        <button type="submit" class="review-submit">Submit Review</button>
+        <p id="reviewMessage" role="status"></p>
+    </form>
+</div>
+
+<h3 class="all-reviews-title">Customer Reviews</h3>
+<div id="reviewsList" class="reviews-list">
+    <p class="no-reviews">No reviews yet. Be the first to review!</p>
+</div>
+
+</section>
+   <!-- SERVICE PROVIDERS -->
+
+<section id="providers" class="providers-section">
+    <h2>Meet Our Professionals</h2>
+    <p class="providers-subtitle">
+        Find skilled professionals for your everyday needs.
+    </p>
+<div id="providersList" class="providers-grid">
+
+    <div class="provider-card">
+        <div class="provider-avatar">👨‍🔧</div>
+        <h3>Rahul Sharma</h3>
+        <p class="provider-skill">⚡ Electrician</p>
+        <p>Experience: 5 years</p>
+        <p>📍 Local Service Area</p>
+        <div class="provider-rating">⭐ 4.8/5</div>
+        <button onclick="contactProvider('Rahul Sharma', 'Electrician')">
+            Contact Provider
+        </button>
+    </div>
+
+    <div class="provider-card">
+        <div class="provider-avatar">👨‍🔧</div>
+        <h3>Amit Kumar</h3>
+        <p class="provider-skill">🔧 Plumber</p>
+        <p>Experience: 4 years</p>
+        <p>📍 Local Service Area</p>
+        <div class="provider-rating">⭐ 4.7/5</div>
+        <button onclick="contactProvider('Amit Kumar', 'Plumber')">
+            Contact Provider
+        </button>
+    </div>
+
+    <div class="provider-card">
+        <div class="provider-avatar">💻</div>
+        <h3>Vikas Verma</h3>
+        <p class="provider-skill">Computer Repair</p>
+        <p>Experience: 3 years</p>
+        <p>📍 Local Service Area</p>
+        <div class="provider-rating">⭐ 4.6/5</div>
+        <button onclick="contactProvider('Vikas Verma', 'Computer Repair')">
+            Contact Provider
+        </button>
+    </div>
+
+    <div class="provider-card">
+        <div class="provider-avatar">📚</div>
+        <h3>Neha Singh</h3>
+        <p class="provider-skill">Home Tutor</p>
+        <p>Experience: 4 years</p>
+        <p>📍 Local Service Area</p>
+        <div class="provider-rating">⭐ 4.9/5</div>
+        <button onclick="contactProvider('Neha Singh', 'Home Tutor')">
+            Contact Provider
+        </button>
+    </div>
+
+</div>
+
+<p id="providerMessage" class="provider-message" role="status"></p>
+
+</section>
+
+
+<!-- JavaScript: MUST be after all HTML elements -->
+<script src="script.js"></script>
+
+<section id="my-bookings" class="my-bookings">
+    <h2>My Bookings</h2>
+    <p class="booking-subtitle">Manage your service requests.</p>
+    <div id="myBookingsList">
+        <p class="no-bookings">No bookings yet. Book a service to get started!</p>
+    </div>
+</section>
+
+</body>
+</html>
